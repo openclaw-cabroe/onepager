@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One-Pager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+        :root {
+            --primary: oklch(0.75 0.15 280);
+            --secondary: oklch(0.6 0.2 320);
+            --accent: oklch(0.65 0.22 30);
+            --dark: oklch(0.15 0.02 280);
+            --light: oklch(0.98 0.01 280);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0f0f23 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 50, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 50, 150, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(50, 200, 255, 0.08) 0%, transparent 40%);
+            z-index: -1;
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(120, 50, 255, 0.2);
+        }
+        
+        .glow {
+            box-shadow: 0 0 60px rgba(120, 50, 255, 0.4);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #c084fc, #f472b6, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8b5cf6, #d946ef);
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(139, 92, 246, 0.6);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .slide-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 0.8s ease forwards;
+        }
+        
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .marquee {
+            animation: marquee 30s linear infinite;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div class="gradient-bg"></div>
+    <div class="grid-bg fixed inset-0 z-[-1]"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                    <i data-lucide="zap" class="w-5 h-5 text-white"></i>
+                </div>
+                <span class="text-xl font-bold gradient-text">OnePager</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#features" class="text-white/60 hover:text-white transition-colors">Features</a>
+                <a href="#about" class="text-white/60 hover:text-white transition-colors">About</a>
+                <a href="#contact" class="text-white/60 hover:text-white transition-colors">Contact</a>
+            </div>
+            <button class="btn-primary px-6 py-2.5 rounded-full font-medium text-white">
+                Get Started
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center pt-20 relative">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <div class="slide-up delay-1">
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-purple-300 mb-8">
+                    <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                    v2.0 Now Available
+                </span>
+            </div>
+            <h1 class="slide-up delay-2 text-5xl md:text-7xl font-bold leading-tight mb-6">
+                Build Something<br>
+                <span class="gradient-text">Extraordinary</span>
+            </h1>
+            <p class="slide-up delay-3 text-xl text-white/50 max-w-2xl mx-auto mb-10">
+                Modern tools for modern creators. Fast, beautiful, and designed to make an impact from day one.
+            </p>
+            <div class="slide-up delay-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button class="btn-primary px-8 py-4 rounded-full font-semibold text-lg flex items-center gap-2">
+                    Start Now
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+                <button class="px-8 py-4 rounded-full font-semibold text-lg border border-white/10 glass hover:bg-white/10 transition-all flex items-center gap-2">
+                    <i data-lucide="play" class="w-5 h-5"></i>
+                    Watch Demo
+                </button>
+            </div>
+            
+            <!-- Stats -->
+            <div class="slide-up delay-4 grid grid-cols-2 md:grid-cols-4 gap-4 mt-20">
+                <div class="glass p-6 rounded-2xl">
+                    <div class="text-3xl font-bold gradient-text">10K+</div>
+                    <div class="text-white/40 text-sm">Active Users</div>
+                </div>
+                <div class="glass p-6 rounded-2xl">
+                    <div class="text-3xl font-bold gradient-text">99.9%</div>
+                    <div class="text-white/40 text-sm">Uptime</div>
+                </div>
+                <div class="glass p-6 rounded-2xl">
+                    <div class="text-3xl font-bold gradient-text">150+</div>
+                    <div class="text-white/40 text-sm">Components</div>
+                </div>
+                <div class="glass p-6 rounded-2xl">
+                    <div class="text-3xl font-bold gradient-text">24/7</div>
+                    <div class="text-white/40 text-sm">Support</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating Elements -->
+        <div class="floating absolute top-1/4 left-10 w-20 h-20 glass rounded-2xl flex items-center justify-center opacity-50">
+            <i data-lucide="palette" class="w-8 h-8 text-purple-400"></i>
+        </div>
+        <div class="floating absolute bottom-1/4 right-10 w-16 h-16 glass rounded-xl flex items-center justify-center opacity-40" style="animation-delay: -2s;">
+            <i data-lucide="layers" class="w-7 h-7 text-pink-400"></i>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section id="features" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-purple-400 text-sm font-medium tracking-wider uppercase">Features</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-4">Everything You Need</h2>
+                <p class="text-white/50 mt-4 max-w-xl mx-auto">Powerful features designed for modern workflows and stunning results.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Feature 1 -->
+                <div class="glass card-hover p-8 rounded-3xl">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center mb-6">
+                        <i data-lucide="zap" class="w-7 h-7 text-purple-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Lightning Fast</h3>
+                    <p class="text-white/50">Optimized for speed with zero-config setup and instant deployments.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="glass card-hover p-8 rounded-3xl">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 flex items-center justify-center mb-6">
+                        <i data-lucide="shield" class="w-7 h-7 text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Secure by Default</h3>
+                    <p class="text-white/50">Enterprise-grade security built into every component and workflow.</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="glass card-hover p-8 rounded-3xl">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500/20 to-red-500/20 flex items-center justify-center mb-6">
+                        <i data-lucide="smartphone" class="w-7 h-7 text-orange-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Fully Responsive</h3>
+                    <p class="text-white/50">Beautiful on every device, from mobile to desktop and everything in between.</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="glass card-hover p-8 rounded-3xl">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500/20 to-emerald-500/20 flex items-center justify-center mb-6">
+                        <i data-lucide="code" class="w-7 h-7 text-green-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Developer Friendly</h3>
+                    <p class="text-white/50">Clean APIs, comprehensive docs, and TypeScript support out of the box.</p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="glass card-hover p-8 rounded-3xl">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500/20 to-rose-500/20 flex items-center justify-center mb-6">
+                        <i data-lucide="palette" class="w-7 h-7 text-pink-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Customizable</h3>
+                    <p class="text-white/50">Theming, styling, and extensions to make it truly yours.</p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="glass card-hover p-8 rounded-3xl">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-violet-500/20 flex items-center justify-center mb-6">
+                        <i data-lucide="users" class="w-7 h-7 text-indigo-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Team Collaboration</h3>
+                    <p class="text-white/50">Built for teams with real-time sync and shared workspaces.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Marquee Section -->
+    <section class="py-12 border-y border-white/5 overflow-hidden">
+        <div class="marquee flex items-center gap-12 whitespace-nowrap">
+            <span class="text-4xl font-bold text-white/20">Design</span>
+            <i data-lucide="star" class="w-6 h-6 text-purple-500"></i>
+            <span class="text-4xl font-bold text-white/20">Develop</span>
+            <i data-lucide="star" class="w-6 h-6 text-pink-500"></i>
+            <span class="text-4xl font-bold text-white/20">Deploy</span>
+            <i data-lucide="star" class="w-6 h-6 text-cyan-500"></i>
+            <span class="text-4xl font-bold text-white/20">Design</span>
+            <i data-lucide="star" class="w-6 h-6 text-purple-500"></i>
+            <span class="text-4xl font-bold text-white/20">Develop</span>
+            <i data-lucide="star" class="w-6 h-6 text-pink-500"></i>
+            <span class="text-4xl font-bold text-white/20">Deploy</span>
+            <i data-lucide="star" class="w-6 h-6 text-cyan-500"></i>
+            <span class="text-4xl font-bold text-white/20">Design</span>
+            <i data-lucide="star" class="w-6 h-6 text-purple-500"></i>
+            <span class="text-4xl font-bold text-white/20">Develop</span>
+            <i data-lucide="star" class="w-6 h-6 text-pink-500"></i>
+            <span class="text-4xl font-bold text-white/20">Deploy</span>
+            <i data-lucide="star" class="w-6 h-6 text-cyan-500"></i>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-32">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="glass p-12 md:p-16 rounded-3xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-purple-500/20 to-transparent rounded-full blur-3xl"></div>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="text-purple-400 text-sm font-medium tracking-wider uppercase">About</span>
+                        <h2 class="text-4xl font-bold mt-4 mb-6">Built for the Future</h2>
+                        <p class="text-white/50 text-lg mb-8">
+                            We're building tools that empower creators to bring their visions to life faster than ever before. With a focus on simplicity, performance, and beauty.
+                        </p>
+                        <div class="flex gap-4">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold gradient-text">2024</div>
+                                <div class="text-white/40 text-sm">Founded</div>
+                            </div>
+                            <div class="w-px bg-white/10"></div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold gradient-text">50+</div>
+                                <div class="text-white/40 text-sm">Team</div>
+                            </div>
+                            <div class="w-px bg-white/10"></div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold gradient-text">全球</div>
+                                <div class="text-white/40 text-sm">Global</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="glass p-8 rounded-2xl">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                                    <i data-lucide="rocket" class="w-6 h-6 text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Mission</h4>
+                                    <p class="text-white/50 text-sm">Making creation accessible</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center">
+                                    <i data-lucide="eye" class="w-6 h-6 text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Vision</h4>
+                                    <p class="text-white/50 text-sm">A world where anyone can create</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-32">
+        <div class="max-w-xl mx-auto px-6 text-center">
+            <span class="text-purple-400 text-sm font-medium tracking-wider uppercase">Contact</span>
+            <h2 class="text-4xl font-bold mt-4 mb-6">Get in Touch</h2>
+            <p class="text-white/50 mb-10">Have questions? We'd love to hear from you.</p>
+            
+            <form class="space-y-4 text-left">
+                <div>
+                    <label class="block text-sm text-white/60 mb-2">Name</label>
+                    <input type="text" class="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none transition-colors" placeholder="Your name">
+                </div>
+                <div>
+                    <label class="block text-sm text-white/60 mb-2">Email</label>
+                    <input type="email" class="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none transition-colors" placeholder="you@example.com">
+                </div>
+                <div>
+                    <label class="block text-sm text-white/60 mb-2">Message</label>
+                    <textarea rows="4" class="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 focus:border-purple-500 focus:outline-none transition-colors resize-none" placeholder="Your message..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-full py-4 rounded-2xl font-semibold text-lg flex items-center justify-center gap-2">
+                    Send Message
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                        <i data-lucide="zap" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold gradient-text">OnePager</span>
+                </div>
+                <p class="text-white/40 text-sm">© 2026 OnePager. All rights reserved.</p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-white/10 transition-colors">
+                        <i data-lucide="twitter" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-white/10 transition-colors">
+                        <i data-lucide="github" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-white/10 transition-colors">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
